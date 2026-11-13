@@ -60,6 +60,12 @@
                     <userType>jhi.germinate.server.database.codegen.tables.pojos.ViewTableInstitutions[]</userType>
                 </forcedType>
                 <forcedType>
+                    <binding>jhi.germinate.server.database.binding.DatasetAttributeArrayBinding</binding>
+                    <expression>.*(view_table_datasets)\.(attribute_data)</expression>
+                    <types>.*</types>
+                    <userType>jhi.germinate.server.database.pojo.DatasetAttribute[]</userType>
+                </forcedType>
+                <forcedType>
                     <binding>jhi.germinate.server.database.binding.GermplasmInstitutionBinding</binding>
                     <expression>.*(view_table_germplasm_deprecated)\.(institutions)</expression>
                     <types>.*</types>

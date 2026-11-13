@@ -10,6 +10,7 @@ import java.sql.Timestamp;
 import jhi.germinate.server.database.codegen.tables.ViewTableDatasets;
 import jhi.germinate.server.database.codegen.tables.pojos.ViewTableInstitutions;
 import jhi.germinate.server.database.codegen.tables.pojos.ViewTableLocations;
+import jhi.germinate.server.database.pojo.DatasetAttribute;
 import jhi.germinate.server.database.pojo.DublinCore;
 import jhi.germinate.server.database.pojo.StudyDetailsCore;
 
@@ -571,17 +572,17 @@ public class ViewTableDatasetsRecord extends TableRecordImpl<ViewTableDatasetsRe
     }
 
     /**
-     * Setter for <code>germinate_db.view_table_datasets.attributes</code>.
+     * Setter for <code>germinate_db.view_table_datasets.attribute_data</code>.
      */
-    public void setAttributes(Long value) {
+    public void setAttributeData(DatasetAttribute[] value) {
         set(34, value);
     }
 
     /**
-     * Getter for <code>germinate_db.view_table_datasets.attributes</code>.
+     * Getter for <code>germinate_db.view_table_datasets.attribute_data</code>.
      */
-    public Long getAttributes() {
-        return (Long) get(34);
+    public DatasetAttribute[] getAttributeData() {
+        return (DatasetAttribute[]) get(34);
     }
 
     /**
@@ -612,7 +613,7 @@ public class ViewTableDatasetsRecord extends TableRecordImpl<ViewTableDatasetsRe
     /**
      * Create a detached, initialised ViewTableDatasetsRecord
      */
-    public ViewTableDatasetsRecord(Integer datasetId, String datasetName, String datasetDescription, String hyperlink, String sourceFile, String version, String[] datasetTags, String datasetType, Integer experimentId, String experimentName, String experimentDescription, StudyDetailsCore studyDetailsCore, Integer projectId, String projectName, String projectDescription, String datatype, String datasetState, ViewTableLocations[] locations, ViewTableInstitutions[] institutions, Integer licenseId, String licenseName, String contact, Date startDate, Date endDate, DublinCore dublinCore, Integer createdBy, Timestamp createdOn, Timestamp updatedOn, ULong dataObjectCount, ULong dataPointCount, Boolean isExternal, Long publications, Integer[] fileresourceIds, Long collaborators, Long attributes, Integer[] acceptedBy) {
+    public ViewTableDatasetsRecord(Integer datasetId, String datasetName, String datasetDescription, String hyperlink, String sourceFile, String version, String[] datasetTags, String datasetType, Integer experimentId, String experimentName, String experimentDescription, StudyDetailsCore studyDetailsCore, Integer projectId, String projectName, String projectDescription, String datatype, String datasetState, ViewTableLocations[] locations, ViewTableInstitutions[] institutions, Integer licenseId, String licenseName, String contact, Date startDate, Date endDate, DublinCore dublinCore, Integer createdBy, Timestamp createdOn, Timestamp updatedOn, ULong dataObjectCount, ULong dataPointCount, Boolean isExternal, Long publications, Integer[] fileresourceIds, Long collaborators, DatasetAttribute[] attributeData, Integer[] acceptedBy) {
         super(ViewTableDatasets.VIEW_TABLE_DATASETS);
 
         setDatasetId(datasetId);
@@ -649,7 +650,7 @@ public class ViewTableDatasetsRecord extends TableRecordImpl<ViewTableDatasetsRe
         setPublications(publications);
         setFileresourceIds(fileresourceIds);
         setCollaborators(collaborators);
-        setAttributes(attributes);
+        setAttributeData(attributeData);
         setAcceptedBy(acceptedBy);
         resetTouchedOnNotNull();
     }
@@ -695,7 +696,7 @@ public class ViewTableDatasetsRecord extends TableRecordImpl<ViewTableDatasetsRe
             setPublications(value.getPublications());
             setFileresourceIds(value.getFileresourceIds());
             setCollaborators(value.getCollaborators());
-            setAttributes(value.getAttributes());
+            setAttributeData(value.getAttributeData());
             setAcceptedBy(value.getAcceptedBy());
             resetTouchedOnNotNull();
         }

@@ -10,6 +10,7 @@ import lombok.experimental.Accessors;
 @Getter
 @Setter
 @Accessors(chain = true)
+@ToString
 public class DublinCore
 {
 	private String[] title;

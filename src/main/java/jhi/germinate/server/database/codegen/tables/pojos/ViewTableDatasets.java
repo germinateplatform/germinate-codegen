@@ -9,6 +9,7 @@ import java.sql.Date;
 import java.sql.Timestamp;
 import java.util.Arrays;
 
+import jhi.germinate.server.database.pojo.DatasetAttribute;
 import jhi.germinate.server.database.pojo.DublinCore;
 import jhi.germinate.server.database.pojo.StudyDetailsCore;
 
@@ -64,7 +65,7 @@ public class ViewTableDatasets implements Serializable {
     private Long publications;
     private Integer[] fileresourceIds;
     private Long collaborators;
-    private Long attributes;
+    private DatasetAttribute[] attributeData;
     private Integer[] acceptedBy;
 
     public ViewTableDatasets() {}
@@ -104,7 +105,7 @@ public class ViewTableDatasets implements Serializable {
         this.publications = value.publications;
         this.fileresourceIds = value.fileresourceIds;
         this.collaborators = value.collaborators;
-        this.attributes = value.attributes;
+        this.attributeData = value.attributeData;
         this.acceptedBy = value.acceptedBy;
     }
 
@@ -143,7 +144,7 @@ public class ViewTableDatasets implements Serializable {
         Long publications,
         Integer[] fileresourceIds,
         Long collaborators,
-        Long attributes,
+        DatasetAttribute[] attributeData,
         Integer[] acceptedBy
     ) {
         this.datasetId = datasetId;
@@ -180,7 +181,7 @@ public class ViewTableDatasets implements Serializable {
         this.publications = publications;
         this.fileresourceIds = fileresourceIds;
         this.collaborators = collaborators;
-        this.attributes = attributes;
+        this.attributeData = attributeData;
         this.acceptedBy = acceptedBy;
     }
 
@@ -397,11 +398,11 @@ public class ViewTableDatasets implements Serializable {
         }
         else if (!this.collaborators.equals(other.collaborators))
             return false;
-        if (this.attributes == null) {
-            if (other.attributes != null)
+        if (this.attributeData == null) {
+            if (other.attributeData != null)
                 return false;
         }
-        else if (!this.attributes.equals(other.attributes))
+        else if (!Arrays.deepEquals(this.attributeData, other.attributeData))
             return false;
         if (this.acceptedBy == null) {
             if (other.acceptedBy != null)
@@ -450,7 +451,7 @@ public class ViewTableDatasets implements Serializable {
         result = prime * result + ((this.publications == null) ? 0 : this.publications.hashCode());
         result = prime * result + ((this.fileresourceIds == null) ? 0 : Arrays.deepHashCode(this.fileresourceIds));
         result = prime * result + ((this.collaborators == null) ? 0 : this.collaborators.hashCode());
-        result = prime * result + ((this.attributes == null) ? 0 : this.attributes.hashCode());
+        result = prime * result + ((this.attributeData == null) ? 0 : Arrays.deepHashCode(this.attributeData));
         result = prime * result + ((this.acceptedBy == null) ? 0 : Arrays.deepHashCode(this.acceptedBy));
         return result;
     }
@@ -493,7 +494,7 @@ public class ViewTableDatasets implements Serializable {
         sb.append(", ").append(publications);
         sb.append(", ").append(Arrays.deepToString(fileresourceIds));
         sb.append(", ").append(collaborators);
-        sb.append(", ").append(attributes);
+        sb.append(", ").append(Arrays.deepToString(attributeData));
         sb.append(", ").append(Arrays.deepToString(acceptedBy));
 
         sb.append(")");
