@@ -4,6 +4,7 @@
 package jhi.germinate.server.database.codegen.tables;
 
 
+import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.util.Collection;
 
@@ -76,6 +77,18 @@ public class Countries extends TableImpl<CountriesRecord> {
      * name.
      */
     public final TableField<CountriesRecord, String> COUNTRY_NAME = createField(DSL.name("country_name"), SQLDataType.VARCHAR(255).nullable(false).defaultValue(DSL.inline("", SQLDataType.VARCHAR)), this, "Country name.");
+
+    /**
+     * The column <code>germinate_db.countries.latitude_center</code>. The
+     * latitude of the centre of this country.
+     */
+    public final TableField<CountriesRecord, BigDecimal> LATITUDE_CENTER = createField(DSL.name("latitude_center"), SQLDataType.DECIMAL(64, 10), this, "The latitude of the centre of this country.");
+
+    /**
+     * The column <code>germinate_db.countries.longitude_center</code>. The
+     * longitude of the centre of this country.
+     */
+    public final TableField<CountriesRecord, BigDecimal> LONGITUDE_CENTER = createField(DSL.name("longitude_center"), SQLDataType.DECIMAL(64, 10), this, "The longitude of the centre of this country.");
 
     /**
      * The column <code>germinate_db.countries.created_on</code>. When the

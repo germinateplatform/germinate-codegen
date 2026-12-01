@@ -20,7 +20,7 @@
             <excludes>
             </excludes>
             <includes>.*</includes>
-            <inputSchema>germinate_template_5_26_11_04</inputSchema>
+            <inputSchema>germinate_template_5_26_12_01</inputSchema>
             <outputSchema>germinate_db</outputSchema>
             <name>org.jooq.meta.mysql.MySQLDatabase</name>
             <comments>
@@ -221,6 +221,11 @@
                     <types>.*</types>
                 </forcedType>
                 <forcedType>
+                    <expression>.*(view_table_locations)\.(is_precise)</expression>
+                    <name>BOOLEAN</name>
+                    <types>.*</types>
+                </forcedType>
+                <forcedType>
                     <expression>.*</expression>
                     <name>BOOLEAN</name>
                     <types>.*tinyint.*</types>
@@ -249,7 +254,7 @@
                 <value></value>
             </property>
         </properties>
-        <url>jdbc:mysql://localhost/germinate_template_5_26_11_04?serverTimezone=UTC</url>
+        <url>jdbc:mysql://localhost/germinate_template_5_26_12_01?serverTimezone=UTC</url>
 
         <!-- You can also pass user/password and other JDBC properties in the optional properties tag: -->
         <user>root</user>

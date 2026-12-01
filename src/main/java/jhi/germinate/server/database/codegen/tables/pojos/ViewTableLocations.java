@@ -33,6 +33,7 @@ public class ViewTableLocations implements Serializable {
     private BigDecimal locationLongitude;
     private BigDecimal locationElevation;
     private Integer locationCoordinateUncertainty;
+    private Boolean isPrecise;
     private Integer countryId;
     private String countryName;
     private String countryCode2;
@@ -51,6 +52,7 @@ public class ViewTableLocations implements Serializable {
         this.locationLongitude = value.locationLongitude;
         this.locationElevation = value.locationElevation;
         this.locationCoordinateUncertainty = value.locationCoordinateUncertainty;
+        this.isPrecise = value.isPrecise;
         this.countryId = value.countryId;
         this.countryName = value.countryName;
         this.countryCode2 = value.countryCode2;
@@ -68,6 +70,7 @@ public class ViewTableLocations implements Serializable {
         BigDecimal locationLongitude,
         BigDecimal locationElevation,
         Integer locationCoordinateUncertainty,
+        Boolean isPrecise,
         Integer countryId,
         String countryName,
         String countryCode2,
@@ -83,6 +86,7 @@ public class ViewTableLocations implements Serializable {
         this.locationLongitude = locationLongitude;
         this.locationElevation = locationElevation;
         this.locationCoordinateUncertainty = locationCoordinateUncertainty;
+        this.isPrecise = isPrecise;
         this.countryId = countryId;
         this.countryName = countryName;
         this.countryCode2 = countryCode2;
@@ -158,6 +162,12 @@ public class ViewTableLocations implements Serializable {
         }
         else if (!this.locationCoordinateUncertainty.equals(other.locationCoordinateUncertainty))
             return false;
+        if (this.isPrecise == null) {
+            if (other.isPrecise != null)
+                return false;
+        }
+        else if (!this.isPrecise.equals(other.isPrecise))
+            return false;
         if (this.countryId == null) {
             if (other.countryId != null)
                 return false;
@@ -199,6 +209,7 @@ public class ViewTableLocations implements Serializable {
         result = prime * result + ((this.locationLongitude == null) ? 0 : this.locationLongitude.hashCode());
         result = prime * result + ((this.locationElevation == null) ? 0 : this.locationElevation.hashCode());
         result = prime * result + ((this.locationCoordinateUncertainty == null) ? 0 : this.locationCoordinateUncertainty.hashCode());
+        result = prime * result + ((this.isPrecise == null) ? 0 : this.isPrecise.hashCode());
         result = prime * result + ((this.countryId == null) ? 0 : this.countryId.hashCode());
         result = prime * result + ((this.countryName == null) ? 0 : this.countryName.hashCode());
         result = prime * result + ((this.countryCode2 == null) ? 0 : this.countryCode2.hashCode());
@@ -220,6 +231,7 @@ public class ViewTableLocations implements Serializable {
         sb.append(", ").append(locationLongitude);
         sb.append(", ").append(locationElevation);
         sb.append(", ").append(locationCoordinateUncertainty);
+        sb.append(", ").append(isPrecise);
         sb.append(", ").append(countryId);
         sb.append(", ").append(countryName);
         sb.append(", ").append(countryCode2);

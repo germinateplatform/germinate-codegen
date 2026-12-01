@@ -5,6 +5,7 @@ package jhi.germinate.server.database.codegen.tables.pojos;
 
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.sql.Timestamp;
 
 
@@ -28,6 +29,8 @@ public class Countries implements Serializable {
     private String countryCode2;
     private String countryCode3;
     private String countryName;
+    private BigDecimal latitudeCenter;
+    private BigDecimal longitudeCenter;
     private Timestamp createdOn;
     private Timestamp updatedOn;
 
@@ -38,6 +41,8 @@ public class Countries implements Serializable {
         this.countryCode2 = value.countryCode2;
         this.countryCode3 = value.countryCode3;
         this.countryName = value.countryName;
+        this.latitudeCenter = value.latitudeCenter;
+        this.longitudeCenter = value.longitudeCenter;
         this.createdOn = value.createdOn;
         this.updatedOn = value.updatedOn;
     }
@@ -47,6 +52,8 @@ public class Countries implements Serializable {
         String countryCode2,
         String countryCode3,
         String countryName,
+        BigDecimal latitudeCenter,
+        BigDecimal longitudeCenter,
         Timestamp createdOn,
         Timestamp updatedOn
     ) {
@@ -54,6 +61,8 @@ public class Countries implements Serializable {
         this.countryCode2 = countryCode2;
         this.countryCode3 = countryCode3;
         this.countryName = countryName;
+        this.latitudeCenter = latitudeCenter;
+        this.longitudeCenter = longitudeCenter;
         this.createdOn = createdOn;
         this.updatedOn = updatedOn;
     }
@@ -91,6 +100,18 @@ public class Countries implements Serializable {
         }
         else if (!this.countryName.equals(other.countryName))
             return false;
+        if (this.latitudeCenter == null) {
+            if (other.latitudeCenter != null)
+                return false;
+        }
+        else if (!this.latitudeCenter.equals(other.latitudeCenter))
+            return false;
+        if (this.longitudeCenter == null) {
+            if (other.longitudeCenter != null)
+                return false;
+        }
+        else if (!this.longitudeCenter.equals(other.longitudeCenter))
+            return false;
         if (this.createdOn == null) {
             if (other.createdOn != null)
                 return false;
@@ -114,6 +135,8 @@ public class Countries implements Serializable {
         result = prime * result + ((this.countryCode2 == null) ? 0 : this.countryCode2.hashCode());
         result = prime * result + ((this.countryCode3 == null) ? 0 : this.countryCode3.hashCode());
         result = prime * result + ((this.countryName == null) ? 0 : this.countryName.hashCode());
+        result = prime * result + ((this.latitudeCenter == null) ? 0 : this.latitudeCenter.hashCode());
+        result = prime * result + ((this.longitudeCenter == null) ? 0 : this.longitudeCenter.hashCode());
         result = prime * result + ((this.createdOn == null) ? 0 : this.createdOn.hashCode());
         result = prime * result + ((this.updatedOn == null) ? 0 : this.updatedOn.hashCode());
         return result;
@@ -127,6 +150,8 @@ public class Countries implements Serializable {
         sb.append(", ").append(countryCode2);
         sb.append(", ").append(countryCode3);
         sb.append(", ").append(countryName);
+        sb.append(", ").append(latitudeCenter);
+        sb.append(", ").append(longitudeCenter);
         sb.append(", ").append(createdOn);
         sb.append(", ").append(updatedOn);
 

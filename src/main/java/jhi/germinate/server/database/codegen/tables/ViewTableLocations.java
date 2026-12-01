@@ -90,16 +90,14 @@ public class ViewTableLocations extends TableImpl<ViewTableLocationsRecord> {
     /**
      * The column
      * <code>germinate_db.view_table_locations.location_latitude</code>.
-     * Latitude of the location.
      */
-    public final TableField<ViewTableLocationsRecord, BigDecimal> LOCATION_LATITUDE = createField(DSL.name("location_latitude"), SQLDataType.DECIMAL(64, 10), this, "Latitude of the location.");
+    public final TableField<ViewTableLocationsRecord, BigDecimal> LOCATION_LATITUDE = createField(DSL.name("location_latitude"), SQLDataType.DECIMAL(64, 10), this, "");
 
     /**
      * The column
      * <code>germinate_db.view_table_locations.location_longitude</code>.
-     * Longitude of the location.
      */
-    public final TableField<ViewTableLocationsRecord, BigDecimal> LOCATION_LONGITUDE = createField(DSL.name("location_longitude"), SQLDataType.DECIMAL(64, 10), this, "Longitude of the location.");
+    public final TableField<ViewTableLocationsRecord, BigDecimal> LOCATION_LONGITUDE = createField(DSL.name("location_longitude"), SQLDataType.DECIMAL(64, 10), this, "");
 
     /**
      * The column
@@ -115,6 +113,11 @@ public class ViewTableLocations extends TableImpl<ViewTableLocationsRecord> {
      * empty if the uncertainty is unknown. 
      */
     public final TableField<ViewTableLocationsRecord, Integer> LOCATION_COORDINATE_UNCERTAINTY = createField(DSL.name("location_coordinate_uncertainty"), SQLDataType.INTEGER, this, "Uncertainty associated with the coordinates in metres. Leave the value empty if the uncertainty is unknown. ");
+
+    /**
+     * The column <code>germinate_db.view_table_locations.is_precise</code>.
+     */
+    public final TableField<ViewTableLocationsRecord, Boolean> IS_PRECISE = createField(DSL.name("is_precise"), SQLDataType.BOOLEAN.nullable(false).defaultValue(DSL.inline("0", SQLDataType.BOOLEAN)), this, "");
 
     /**
      * The column <code>germinate_db.view_table_locations.country_id</code>.
@@ -145,7 +148,7 @@ public class ViewTableLocations extends TableImpl<ViewTableLocationsRecord> {
     }
 
     private ViewTableLocations(Name alias, Table<ViewTableLocationsRecord> aliased, Field<?>[] parameters, Condition where) {
-        super(alias, null, aliased, parameters, DSL.comment(""), TableOptions.view("create view `view_table_locations` as select `germinate_template_5_26_11_04`.`locations`.`id` AS `location_id`,`germinate_template_5_26_11_04`.`locations`.`site_name` AS `location_name`,`germinate_template_5_26_11_04`.`locations`.`site_name_short` AS `location_name_short`,`germinate_template_5_26_11_04`.`locations`.`region` AS `location_region`,`germinate_template_5_26_11_04`.`locations`.`state` AS `location_state`,`germinate_template_5_26_11_04`.`locationtypes`.`name` AS `location_type`,`germinate_template_5_26_11_04`.`locations`.`latitude` AS `location_latitude`,`germinate_template_5_26_11_04`.`locations`.`longitude` AS `location_longitude`,`germinate_template_5_26_11_04`.`locations`.`elevation` AS `location_elevation`,`germinate_template_5_26_11_04`.`locations`.`coordinate_uncertainty` AS `location_coordinate_uncertainty`,`germinate_template_5_26_11_04`.`countries`.`id` AS `country_id`,`germinate_template_5_26_11_04`.`countries`.`country_name` AS `country_name`,`germinate_template_5_26_11_04`.`countries`.`country_code2` AS `country_code2`,`germinate_template_5_26_11_04`.`countries`.`country_code3` AS `country_code3` from ((`germinate_template_5_26_11_04`.`locations` left join `germinate_template_5_26_11_04`.`countries` on((`germinate_template_5_26_11_04`.`countries`.`id` = `germinate_template_5_26_11_04`.`locations`.`country_id`))) left join `germinate_template_5_26_11_04`.`locationtypes` on((`germinate_template_5_26_11_04`.`locationtypes`.`id` = `germinate_template_5_26_11_04`.`locations`.`locationtype_id`)))"), where);
+        super(alias, null, aliased, parameters, DSL.comment(""), TableOptions.view("create view `view_table_locations` as select `germinate_template_5_26_12_01`.`locations`.`id` AS `location_id`,`germinate_template_5_26_12_01`.`locations`.`site_name` AS `location_name`,`germinate_template_5_26_12_01`.`locations`.`site_name_short` AS `location_name_short`,`germinate_template_5_26_12_01`.`locations`.`region` AS `location_region`,`germinate_template_5_26_12_01`.`locations`.`state` AS `location_state`,`germinate_template_5_26_12_01`.`locationtypes`.`name` AS `location_type`,coalesce(`germinate_template_5_26_12_01`.`locations`.`latitude`,`germinate_template_5_26_12_01`.`countries`.`latitude_center`) AS `location_latitude`,coalesce(`germinate_template_5_26_12_01`.`locations`.`longitude`,`germinate_template_5_26_12_01`.`countries`.`longitude_center`) AS `location_longitude`,`germinate_template_5_26_12_01`.`locations`.`elevation` AS `location_elevation`,`germinate_template_5_26_12_01`.`locations`.`coordinate_uncertainty` AS `location_coordinate_uncertainty`,((`germinate_template_5_26_12_01`.`locations`.`latitude` is not null) and (`germinate_template_5_26_12_01`.`locations`.`longitude` is not null)) AS `is_precise`,`germinate_template_5_26_12_01`.`countries`.`id` AS `country_id`,`germinate_template_5_26_12_01`.`countries`.`country_name` AS `country_name`,`germinate_template_5_26_12_01`.`countries`.`country_code2` AS `country_code2`,`germinate_template_5_26_12_01`.`countries`.`country_code3` AS `country_code3` from ((`germinate_template_5_26_12_01`.`locations` left join `germinate_template_5_26_12_01`.`countries` on((`germinate_template_5_26_12_01`.`countries`.`id` = `germinate_template_5_26_12_01`.`locations`.`country_id`))) left join `germinate_template_5_26_12_01`.`locationtypes` on((`germinate_template_5_26_12_01`.`locationtypes`.`id` = `germinate_template_5_26_12_01`.`locations`.`locationtype_id`)))"), where);
     }
 
     /**

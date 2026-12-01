@@ -123,7 +123,6 @@ public class ViewTableLocationsRecord extends TableRecordImpl<ViewTableLocations
     /**
      * Setter for
      * <code>germinate_db.view_table_locations.location_latitude</code>.
-     * Latitude of the location.
      */
     public void setLocationLatitude(BigDecimal value) {
         set(6, value);
@@ -132,7 +131,6 @@ public class ViewTableLocationsRecord extends TableRecordImpl<ViewTableLocations
     /**
      * Getter for
      * <code>germinate_db.view_table_locations.location_latitude</code>.
-     * Latitude of the location.
      */
     public BigDecimal getLocationLatitude() {
         return (BigDecimal) get(6);
@@ -141,7 +139,6 @@ public class ViewTableLocationsRecord extends TableRecordImpl<ViewTableLocations
     /**
      * Setter for
      * <code>germinate_db.view_table_locations.location_longitude</code>.
-     * Longitude of the location.
      */
     public void setLocationLongitude(BigDecimal value) {
         set(7, value);
@@ -150,7 +147,6 @@ public class ViewTableLocationsRecord extends TableRecordImpl<ViewTableLocations
     /**
      * Getter for
      * <code>germinate_db.view_table_locations.location_longitude</code>.
-     * Longitude of the location.
      */
     public BigDecimal getLocationLongitude() {
         return (BigDecimal) get(7);
@@ -195,11 +191,25 @@ public class ViewTableLocationsRecord extends TableRecordImpl<ViewTableLocations
     }
 
     /**
+     * Setter for <code>germinate_db.view_table_locations.is_precise</code>.
+     */
+    public void setIsPrecise(Boolean value) {
+        set(10, value);
+    }
+
+    /**
+     * Getter for <code>germinate_db.view_table_locations.is_precise</code>.
+     */
+    public Boolean getIsPrecise() {
+        return (Boolean) get(10);
+    }
+
+    /**
      * Setter for <code>germinate_db.view_table_locations.country_id</code>.
      * Primary id for this table. This uniquely identifies the row.
      */
     public void setCountryId(Integer value) {
-        set(10, value);
+        set(11, value);
     }
 
     /**
@@ -207,7 +217,7 @@ public class ViewTableLocationsRecord extends TableRecordImpl<ViewTableLocations
      * Primary id for this table. This uniquely identifies the row.
      */
     public Integer getCountryId() {
-        return (Integer) get(10);
+        return (Integer) get(11);
     }
 
     /**
@@ -215,7 +225,7 @@ public class ViewTableLocationsRecord extends TableRecordImpl<ViewTableLocations
      * Country name.
      */
     public void setCountryName(String value) {
-        set(11, value);
+        set(12, value);
     }
 
     /**
@@ -223,7 +233,7 @@ public class ViewTableLocationsRecord extends TableRecordImpl<ViewTableLocations
      * Country name.
      */
     public String getCountryName() {
-        return (String) get(11);
+        return (String) get(12);
     }
 
     /**
@@ -231,7 +241,7 @@ public class ViewTableLocationsRecord extends TableRecordImpl<ViewTableLocations
      * ISO 2 Code for country.
      */
     public void setCountryCode2(String value) {
-        set(12, value);
+        set(13, value);
     }
 
     /**
@@ -239,7 +249,7 @@ public class ViewTableLocationsRecord extends TableRecordImpl<ViewTableLocations
      * ISO 2 Code for country.
      */
     public String getCountryCode2() {
-        return (String) get(12);
+        return (String) get(13);
     }
 
     /**
@@ -247,7 +257,7 @@ public class ViewTableLocationsRecord extends TableRecordImpl<ViewTableLocations
      * ISO 3 Code for country.
      */
     public void setCountryCode3(String value) {
-        set(13, value);
+        set(14, value);
     }
 
     /**
@@ -255,7 +265,7 @@ public class ViewTableLocationsRecord extends TableRecordImpl<ViewTableLocations
      * ISO 3 Code for country.
      */
     public String getCountryCode3() {
-        return (String) get(13);
+        return (String) get(14);
     }
 
     // -------------------------------------------------------------------------
@@ -272,7 +282,7 @@ public class ViewTableLocationsRecord extends TableRecordImpl<ViewTableLocations
     /**
      * Create a detached, initialised ViewTableLocationsRecord
      */
-    public ViewTableLocationsRecord(Integer locationId, String locationName, String locationNameShort, String locationRegion, String locationState, String locationType, BigDecimal locationLatitude, BigDecimal locationLongitude, BigDecimal locationElevation, Integer locationCoordinateUncertainty, Integer countryId, String countryName, String countryCode2, String countryCode3) {
+    public ViewTableLocationsRecord(Integer locationId, String locationName, String locationNameShort, String locationRegion, String locationState, String locationType, BigDecimal locationLatitude, BigDecimal locationLongitude, BigDecimal locationElevation, Integer locationCoordinateUncertainty, Boolean isPrecise, Integer countryId, String countryName, String countryCode2, String countryCode3) {
         super(ViewTableLocations.VIEW_TABLE_LOCATIONS);
 
         setLocationId(locationId);
@@ -285,6 +295,7 @@ public class ViewTableLocationsRecord extends TableRecordImpl<ViewTableLocations
         setLocationLongitude(locationLongitude);
         setLocationElevation(locationElevation);
         setLocationCoordinateUncertainty(locationCoordinateUncertainty);
+        setIsPrecise(isPrecise);
         setCountryId(countryId);
         setCountryName(countryName);
         setCountryCode2(countryCode2);
@@ -309,6 +320,7 @@ public class ViewTableLocationsRecord extends TableRecordImpl<ViewTableLocations
             setLocationLongitude(value.getLocationLongitude());
             setLocationElevation(value.getLocationElevation());
             setLocationCoordinateUncertainty(value.getLocationCoordinateUncertainty());
+            setIsPrecise(value.getIsPrecise());
             setCountryId(value.getCountryId());
             setCountryName(value.getCountryName());
             setCountryCode2(value.getCountryCode2());

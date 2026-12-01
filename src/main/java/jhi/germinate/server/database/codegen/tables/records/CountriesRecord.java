@@ -4,6 +4,7 @@
 package jhi.germinate.server.database.codegen.tables.records;
 
 
+import java.math.BigDecimal;
 import java.sql.Timestamp;
 
 import jhi.germinate.server.database.codegen.tables.Countries;
@@ -87,11 +88,43 @@ public class CountriesRecord extends UpdatableRecordImpl<CountriesRecord> {
     }
 
     /**
+     * Setter for <code>germinate_db.countries.latitude_center</code>. The
+     * latitude of the centre of this country.
+     */
+    public void setLatitudeCenter(BigDecimal value) {
+        set(4, value);
+    }
+
+    /**
+     * Getter for <code>germinate_db.countries.latitude_center</code>. The
+     * latitude of the centre of this country.
+     */
+    public BigDecimal getLatitudeCenter() {
+        return (BigDecimal) get(4);
+    }
+
+    /**
+     * Setter for <code>germinate_db.countries.longitude_center</code>. The
+     * longitude of the centre of this country.
+     */
+    public void setLongitudeCenter(BigDecimal value) {
+        set(5, value);
+    }
+
+    /**
+     * Getter for <code>germinate_db.countries.longitude_center</code>. The
+     * longitude of the centre of this country.
+     */
+    public BigDecimal getLongitudeCenter() {
+        return (BigDecimal) get(5);
+    }
+
+    /**
      * Setter for <code>germinate_db.countries.created_on</code>. When the
      * record was created.
      */
     public void setCreatedOn(Timestamp value) {
-        set(4, value);
+        set(6, value);
     }
 
     /**
@@ -99,7 +132,7 @@ public class CountriesRecord extends UpdatableRecordImpl<CountriesRecord> {
      * record was created.
      */
     public Timestamp getCreatedOn() {
-        return (Timestamp) get(4);
+        return (Timestamp) get(6);
     }
 
     /**
@@ -108,7 +141,7 @@ public class CountriesRecord extends UpdatableRecordImpl<CountriesRecord> {
      * subsequent changes have been made to the underlying record.
      */
     public void setUpdatedOn(Timestamp value) {
-        set(5, value);
+        set(7, value);
     }
 
     /**
@@ -117,7 +150,7 @@ public class CountriesRecord extends UpdatableRecordImpl<CountriesRecord> {
      * subsequent changes have been made to the underlying record.
      */
     public Timestamp getUpdatedOn() {
-        return (Timestamp) get(5);
+        return (Timestamp) get(7);
     }
 
     // -------------------------------------------------------------------------
@@ -143,13 +176,15 @@ public class CountriesRecord extends UpdatableRecordImpl<CountriesRecord> {
     /**
      * Create a detached, initialised CountriesRecord
      */
-    public CountriesRecord(Integer id, String countryCode2, String countryCode3, String countryName, Timestamp createdOn, Timestamp updatedOn) {
+    public CountriesRecord(Integer id, String countryCode2, String countryCode3, String countryName, BigDecimal latitudeCenter, BigDecimal longitudeCenter, Timestamp createdOn, Timestamp updatedOn) {
         super(Countries.COUNTRIES);
 
         setId(id);
         setCountryCode2(countryCode2);
         setCountryCode3(countryCode3);
         setCountryName(countryName);
+        setLatitudeCenter(latitudeCenter);
+        setLongitudeCenter(longitudeCenter);
         setCreatedOn(createdOn);
         setUpdatedOn(updatedOn);
         resetTouchedOnNotNull();
@@ -166,6 +201,8 @@ public class CountriesRecord extends UpdatableRecordImpl<CountriesRecord> {
             setCountryCode2(value.getCountryCode2());
             setCountryCode3(value.getCountryCode3());
             setCountryName(value.getCountryName());
+            setLatitudeCenter(value.getLatitudeCenter());
+            setLongitudeCenter(value.getLongitudeCenter());
             setCreatedOn(value.getCreatedOn());
             setUpdatedOn(value.getUpdatedOn());
             resetTouchedOnNotNull();
