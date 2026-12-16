@@ -374,32 +374,28 @@ public class ViewTableDatasetsRecord extends TableRecordImpl<ViewTableDatasetsRe
     }
 
     /**
-     * Setter for <code>germinate_db.view_table_datasets.start_date</code>. Date
-     * that the dataset was generated.
+     * Setter for <code>germinate_db.view_table_datasets.start_date</code>.
      */
     public void setStartDate(Date value) {
         set(22, value);
     }
 
     /**
-     * Getter for <code>germinate_db.view_table_datasets.start_date</code>. Date
-     * that the dataset was generated.
+     * Getter for <code>germinate_db.view_table_datasets.start_date</code>.
      */
     public Date getStartDate() {
         return (Date) get(22);
     }
 
     /**
-     * Setter for <code>germinate_db.view_table_datasets.end_date</code>. Date
-     * at which the dataset recording ended.
+     * Setter for <code>germinate_db.view_table_datasets.end_date</code>.
      */
     public void setEndDate(Date value) {
         set(23, value);
     }
 
     /**
-     * Getter for <code>germinate_db.view_table_datasets.end_date</code>. Date
-     * at which the dataset recording ended.
+     * Getter for <code>germinate_db.view_table_datasets.end_date</code>.
      */
     public Date getEndDate() {
         return (Date) get(23);
